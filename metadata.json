@@ -1,0 +1,6 @@
+{
+  "name": "Weather Trends",
+  "description": "An interactive historical weather analysis dashboard featuring hourly temperature granularity, beautiful custom data curves, and smart weekly summaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

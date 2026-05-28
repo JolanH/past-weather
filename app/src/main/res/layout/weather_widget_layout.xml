@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:padding="14dp">
+
+    <!-- 1. Header Container -->
+    <RelativeLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/widget_temp_block"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_city_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:text="Select City"
+                android:textColor="#FFFFFF"
+                android:textSize="15dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_date_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="..."
+                android:textColor="#9EFFFFFF"
+                android:textSize="11dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/widget_temp_block"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:gravity="right|center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_current_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textColor="#FF3A7DFF"
+                android:textSize="22dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_weather_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-- / --"
+                android:textColor="#80FFFFFF"
+                android:textSize="10dp" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- 2. Weather Curve ImageView Container with Nav arrows overlay -->
+    <RelativeLayout
+        android:id="@+id/widget_curve_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/widget_day_bar"
+        android:layout_below="@+id/widget_header"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp">
+
+        <ImageView
+            android:id="@+id/widget_temp_curve"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Historical Temperature Curve"
+            android:scaleType="fitXY" />
+
+        <!-- Left Arrow Navigation -->
+        <ImageView
+            android:id="@+id/widget_btn_prev"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="4dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Previous day"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_left"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- Right Arrow Navigation -->
+        <ImageView
+            android:id="@+id/widget_btn_next"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="4dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Next day"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_right"
+            android:clickable="true"
+            android:focusable="true"/>
+
+    </RelativeLayout>
+
+    <!-- 3. Horizontal Selection Bar -->
+    <LinearLayout
+        android:id="@+id/widget_day_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:weightSum="7">
+
+        <!-- Day Item 0 -->
+        <LinearLayout
+            android:id="@+id/widget_day_container_0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="1.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_day_normal"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/widget_day_name_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="D1"
+                android:textColor="#FFFFFF"
+                android:textSize="10dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_day_temp_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textColor="#B3FFFFFF"
+                android:textSize="8dp" />
+        </LinearLayout>
+
+        <!-- Day Item 1 -->
+        <LinearLayout
+            android:id="@+id/widget_day_container_1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="1.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_day_normal"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/widget_day_name_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="D2"
+                android:textColor="#FFFFFF"
+                android:textSize="10dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_day_temp_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textColor="#B3FFFFFF"
+                android:textSize="8dp" />
+        </LinearLayout>
+
+        <!-- Day Item 2 -->
+        <LinearLayout
+            android:id="@+id/widget_day_container_2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="1.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_day_normal"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/widget_day_name_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="D3"
+                android:textColor="#FFFFFF"
+                android:textSize="10dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_day_temp_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textColor="#B3FFFFFF"
+                android:textSize="8dp" />
+        </LinearLayout>
+
+        <!-- Day Item 3 -->
+        <LinearLayout
+            android:id="@+id/widget_day_container_3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="1.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_day_normal"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/widget_day_name_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="D4"
+                android:textColor="#FFFFFF"
+                android:textSize="10dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_day_temp_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textColor="#B3FFFFFF"
+                android:textSize="8dp" />
+        </LinearLayout>
+
+        <!-- Day Item 4 -->
+        <LinearLayout
+            android:id="@+id/widget_day_container_4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="1.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_day_normal"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/widget_day_name_4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="D5"
+                android:textColor="#FFFFFF"
+                android:textSize="10dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_day_temp_4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textColor="#B3FFFFFF"
+                android:textSize="8dp" />
+        </LinearLayout>
+
+        <!-- Day Item 5 -->
+        <LinearLayout
+            android:id="@+id/widget_day_container_5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="1.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_day_normal"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/widget_day_name_5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="D6"
+                android:textColor="#FFFFFF"
+                android:textSize="10dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_day_temp_5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textColor="#B3FFFFFF"
+                android:textSize="8dp" />
+        </LinearLayout>
+
+        <!-- Day Item 6 -->
+        <LinearLayout
+            android:id="@+id/widget_day_container_6"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="1.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_day_normal"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/widget_day_name_6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="D7"
+                android:textColor="#FFFFFF"
+                android:textSize="10dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_day_temp_6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textColor="#B3FFFFFF"
+                android:textSize="8dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>
